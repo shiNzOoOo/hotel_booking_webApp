@@ -1,0 +1,70 @@
+<div class="bg-surface min-h-screen py-12">
+  <div class="max-w-7xl mx-auto px-8">
+    <div class="flex justify-between items-end mb-12 border-b border-outline-variant/30 pb-6">
+      <div>
+        <span class="label-sm text-[0.6875rem] font-bold tracking-[0.05em] uppercase text-indigo-800">Workspace</span>
+        <h1 class="newsreader-display text-4xl text-indigo-950 mt-2">Concierge Dashboard</h1>
+      </div>
+      <button class="bg-indigo-950 text-white px-6 py-2 rounded-xl text-sm font-bold shadow-md hover:bg-indigo-900 transition-colors flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">add</span>
+        New Portfolio
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <div class="bg-white rounded-2xl p-6 border border-outline-variant/20 shadow-sm">
+        <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Total Bookings</span>
+        <h3 class="newsreader-display text-4xl text-indigo-950 mt-2">1,284</h3>
+        <span class="text-xs font-bold text-green-600 mt-2 inline-block">+12% this month</span>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-outline-variant/20 shadow-sm">
+        <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Active Portfolios</span>
+        <h3 class="newsreader-display text-4xl text-indigo-950 mt-2">42</h3>
+        <span class="text-xs font-bold text-indigo-600 mt-2 inline-block">2 unverified</span>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-outline-variant/20 shadow-sm">
+        <span class="text-[10px] uppercase font-bold tracking-widest text-slate-400">Revenue (YTD)</span>
+        <h3 class="newsreader-display text-4xl text-indigo-950 mt-2">$2.4M</h3>
+        <span class="text-xs font-bold text-green-600 mt-2 inline-block">+8% this month</span>
+      </div>
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="bg-white rounded-3xl border border-outline-variant/20 shadow-sm overflow-hidden">
+      <div class="px-8 py-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-lowest">
+        <h2 class="newsreader-display text-2xl text-indigo-950">Recent Reservations</h2>
+        <button class="text-sm font-bold text-indigo-700 hover:text-indigo-900 transition-colors">View All Archive</button>
+      </div>
+      
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low/50">
+              <th class="py-4 px-8 text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-outline-variant/20">Ref ID</th>
+              <th class="py-4 px-8 text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-outline-variant/20">Guest</th>
+              <th class="py-4 px-8 text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-outline-variant/20">Property</th>
+              <th class="py-4 px-8 text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-outline-variant/20">Dates</th>
+              <th class="py-4 px-8 text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-outline-variant/20">Status</th>
+              <th class="py-4 px-8 text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-outline-variant/20">Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let booking of recentBookings" class="border-b border-outline-variant/10 hover:bg-surface-container-lowest/50 transition-colors">
+              <td class="py-4 px-8 font-mono text-sm text-indigo-900 font-bold">{{ booking.id }}</td>
+              <td class="py-4 px-8 text-sm font-medium text-slate-700">{{ booking.guest }}</td>
+              <td class="py-4 px-8 text-sm text-slate-600">{{ booking.hotel }}</td>
+              <td class="py-4 px-8 text-sm text-slate-500">{{ booking.dates }}</td>
+              <td class="py-4 px-8">
+                <span class="text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full" 
+                      [ngClass]="{'bg-green-100 text-green-700': booking.status === 'Confirmed', 'bg-yellow-100 text-yellow-700': booking.status === 'Pending'}">
+                  {{ booking.status }}
+                </span>
+              </td>
+              <td class="py-4 px-8 text-sm font-bold text-indigo-950 font-serif">${{ booking.amount }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

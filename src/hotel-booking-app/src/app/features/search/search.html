@@ -1,0 +1,123 @@
+<div class="bg-surface min-h-screen pb-24">
+
+  <!-- Search Header/Filters -->
+  <div class="bg-surface-container-low pt-12 pb-8 px-8 shadow-sm relative z-20">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6">
+      <h1 class="newsreader-display text-4xl text-indigo-950 italic flex-shrink-0">Search Portfolios</h1>
+
+      <div class="flex-1 w-full flex items-center gap-4 bg-white p-2 rounded-2xl shadow-sm border border-outline-variant/30">
+        <div class="flex-1 px-4 py-2 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer border-r border-outline-variant/20">
+          <label class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Destination</label>
+          <input type="text" class="bg-transparent border-none p-0 focus:ring-0 w-full text-indigo-950 font-medium" value="Anywhere in the world" />
+        </div>
+        <div class="flex-1 px-4 py-2 hover:bg-surface-container-low rounded-xl transition-colors cursor-pointer border-r border-outline-variant/20">
+          <label class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Dates</label>
+          <input type="text" class="bg-transparent border-none p-0 focus:ring-0 w-full text-indigo-950 font-medium" value="Oct 12 - Oct 18" />
+        </div>
+        <div class="px-4 py-2 flex items-center gap-4">
+          <label class="text-[10px] uppercase font-bold text-slate-400">Guests</label>
+          <span class="font-medium text-indigo-950">2 Adults</span>
+        </div>
+        <button class="bg-indigo-950 text-white rounded-xl p-3 flex items-center justify-center hover:bg-indigo-900 transition-colors">
+          <span class="material-symbols-outlined">tune</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-8 mt-12 grid grid-cols-1 lg:grid-cols-4 gap-12 relative z-10">
+
+    <!-- Sidebar Filters -->
+    <div class="lg:col-span-1 border-r border-outline-variant/20 pr-8 hidden lg:block">
+      <h3 class="newsreader-display text-2xl text-indigo-950 border-b border-outline-variant/30 pb-4 mb-6">Refine Curations</h3>
+
+      <div class="mb-8">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-4">Price Range</label>
+        <div class="flex items-center gap-4">
+          <input type="text" class="w-full bg-white border border-outline-variant/40 rounded-lg py-2 px-3 text-sm text-indigo-950" value="$500" />
+          <span class="text-slate-400">-</span>
+          <input type="text" class="w-full bg-white border border-outline-variant/40 rounded-lg py-2 px-3 text-sm text-indigo-950" value="$5,000+" />
+        </div>
+      </div>
+
+      <div class="mb-8">
+        <label class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-4">Editorial Rating</label>
+        <div class="flex flex-col gap-3">
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant/50" />
+            <span class="flex items-center gap-1 text-slate-600 group-hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+            </span>
+          </label>
+          <label class="flex items-center gap-3 cursor-pointer group">
+            <input type="checkbox" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant/50" />
+            <span class="flex items-center gap-1 text-slate-600 group-hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+              <span class="material-symbols-outlined text-sm text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="lg:col-span-3 flex flex-col gap-8">
+
+      <!-- Hotel Items -->
+      @for (hotel of hotels; track hotel.id) {
+        <div class="bg-white border border-outline-variant/20 rounded-3xl p-4 flex flex-col md:flex-row gap-8 hover:shadow-xl hover:border-outline-variant/40 transition-all group">
+          <div class="w-full md:w-72 h-64 rounded-2xl overflow-hidden relative flex-shrink-0">
+            <img [src]="hotel.image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" [alt]="hotel.name" />
+            <button class="absolute top-4 right-4 bg-white/50 backdrop-blur-md p-2 rounded-full text-indigo-950 hover:bg-white hover:text-error transition-all">
+              <span class="material-symbols-outlined text-xl">favorite_border</span>
+            </button>
+          </div>
+
+          <div class="flex-1 py-2 pr-4 flex flex-col justify-between">
+            <div>
+              <div class="flex justify-between items-start mb-2">
+                <span class="text-xs uppercase tracking-widest font-bold text-slate-400">{{ hotel.location }}</span>
+                <div class="flex items-center text-indigo-950 bg-surface-container-high px-2 py-1 rounded-md">
+                  <span class="material-symbols-outlined text-sm text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+                  <span class="text-sm font-bold ml-1">{{ hotel.rating }}</span>
+                </div>
+              </div>
+              <h2 class="newsreader-display text-3xl text-indigo-950 italic mb-3">{{ hotel.name }}</h2>
+
+              <div class="flex flex-wrap gap-2 mb-4">
+                @for (amenity of hotel.amenities; track amenity) {
+                  <span class="text-[10px] font-medium text-slate-500 border border-outline-variant/30 px-3 py-1 rounded-full bg-surface">
+                    {{ amenity }}
+                  </span>
+                }
+              </div>
+
+              @if (hotel.availableRooms < 4) {
+                <p class="text-sm text-error font-medium">
+                  Only {{ hotel.availableRooms }} rooms left at this price on our site
+                </p>
+              }
+            </div>
+
+            <div class="flex items-end justify-between border-t border-outline-variant/20 pt-4 mt-6">
+              <div>
+                <span class="block text-[10px] uppercase font-bold text-slate-400 tracking-wider">Per Night</span>
+                <span class="text-3xl font-serif text-indigo-950">${{ hotel.price }}</span>
+              </div>
+              <a routerLink="/booking" class="bg-indigo-950 text-white px-8 py-3 rounded-xl font-bold hover:bg-indigo-800 transition-colors shadow-lg">
+                Check Availability
+              </a>
+            </div>
+          </div>
+        </div>
+      }
+
+    </div>
+  </div>
+</div>
