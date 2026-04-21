@@ -1,0 +1,281 @@
+<div class="bg-slate-50 min-h-screen pb-24">
+
+  <!-- Search Header -->
+  <div class="bg-white border-b border-slate-200 pt-4 pb-4 px-4 md:px-8 shadow-sm sticky top-16 z-30">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-4">
+      <h1 class="font-serif text-2xl md:text-3xl text-indigo-950 italic flex-shrink-0 hidden md:block">Explore Hotels</h1>
+
+      <div class="flex-1 w-full">
+        <div class="flex items-center gap-2 bg-slate-50 p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+          <!-- Location -->
+          <div class="flex-1 px-4 py-2 hover:bg-white rounded-xl transition-colors cursor-pointer border-r border-slate-200">
+            <label class="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Destination</label>
+            <input type="text" [(ngModel)]="location" (keyup.enter)="loadHotels()"
+              class="bg-transparent border-none p-0 focus:ring-0 w-full text-indigo-950 font-medium text-sm placeholder:text-slate-400"
+              placeholder="Any destination" />
+          </div>
+          <!-- Dates -->
+          <div class="px-3 py-2 border-r border-slate-200 hidden sm:block">
+            <label class="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Check-in</label>
+            <input type="date" [(ngModel)]="checkIn"
+              class="bg-transparent border-none p-0 focus:ring-0 text-indigo-950 font-medium text-sm w-32"/>
+          </div>
+          <div class="px-3 py-2 border-r border-slate-200 hidden sm:block">
+            <label class="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Check-out</label>
+            <input type="date" [(ngModel)]="checkOut"
+              class="bg-transparent border-none p-0 focus:ring-0 text-indigo-950 font-medium text-sm w-32"/>
+          </div>
+          <!-- Guests -->
+          <div class="px-3 py-2 border-r border-slate-200 hidden md:block">
+            <label class="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Guests</label>
+            <input type="number" [(ngModel)]="guests" min="1" max="20"
+              class="bg-transparent border-none p-0 focus:ring-0 text-indigo-950 font-medium text-sm w-12"/>
+          </div>
+          <!-- Sort -->
+          <div class="px-3 py-2 mr-1 hidden lg:block">
+            <label class="text-[10px] uppercase font-bold text-slate-400 block mb-0.5">Sort</label>
+            <select [(ngModel)]="sortBy" (ngModelChange)="loadHotels()"
+              class="bg-transparent border-none p-0 focus:ring-0 text-indigo-950 font-medium text-sm">
+              <option value="rating_desc">Best Rated</option>
+              <option value="price_asc">Price: Low → High</option>
+              <option value="price_desc">Price: High → Low</option>
+            </select>
+          </div>
+          <button (click)="loadHotels()"
+            class="flex-shrink-0 bg-indigo-700 text-white rounded-xl p-3 flex items-center gap-2 hover:bg-indigo-800 transition-all shadow">
+            <span class="material-symbols-outlined text-lg">search</span>
+            <span class="hidden md:inline text-sm font-semibold">Search</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="max-w-7xl mx-auto px-4 md:px-8 mt-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+    <!-- Sidebar Filters -->
+    <aside class="lg:col-span-1 hidden lg:block">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sticky top-36 shadow-sm">
+        <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
+          <h3 class="font-serif text-xl text-indigo-950">Refine</h3>
+          <button (click)="clearFilters()" class="text-xs text-indigo-600 font-semibold hover:text-indigo-800 transition-colors">
+            Clear All
+          </button>
+        </div>
+
+        <!-- Price Range -->
+        <div class="mb-6 pb-6 border-b border-slate-100">
+          <button (click)="showPriceFilter = !showPriceFilter" class="w-full flex justify-between items-center mb-3">
+            <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Price / Night</label>
+            <span class="material-symbols-outlined text-sm text-slate-400">{{ showPriceFilter ? 'expand_less' : 'expand_more' }}</span>
+          </button>
+          @if (showPriceFilter) {
+            <div class="flex items-center gap-2">
+              <div class="flex-1">
+                <label class="text-[10px] text-slate-400 mb-1 block">Min $</label>
+                <input type="number" [(ngModel)]="minPrice" placeholder="0"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 px-3 text-sm text-indigo-950 focus:ring-1 focus:ring-indigo-400 focus:outline-none"/>
+              </div>
+              <span class="text-slate-300 mt-5">—</span>
+              <div class="flex-1">
+                <label class="text-[10px] text-slate-400 mb-1 block">Max $</label>
+                <input type="number" [(ngModel)]="maxPrice" placeholder="∞"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-lg py-2 px-3 text-sm text-indigo-950 focus:ring-1 focus:ring-indigo-400 focus:outline-none"/>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Star Rating -->
+        <div class="mb-6 pb-6 border-b border-slate-100">
+          <button (click)="showStarFilter = !showStarFilter" class="w-full flex justify-between items-center mb-3">
+            <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Star Rating</label>
+            <span class="material-symbols-outlined text-sm text-slate-400">{{ showStarFilter ? 'expand_less' : 'expand_more' }}</span>
+          </button>
+          @if (showStarFilter) {
+            <div class="flex flex-col gap-2">
+              @for (stars of [5, 4.5, 4]; track stars) {
+                <button (click)="setStarFilter(stars); applyFilters()"
+                  class="flex items-center gap-2 px-3 py-2 rounded-lg transition-all text-left text-sm"
+                  [class.bg-indigo-50]="minStarRating === stars"
+                  [class.text-indigo-700]="minStarRating === stars"
+                  [class.border-indigo-300]="minStarRating === stars"
+                  [class.border]="minStarRating === stars"
+                  [class.hover:bg-slate-50]="minStarRating !== stars">
+                  <span class="flex">
+                    @for (s of [1,2,3,4,5]; track s) {
+                      <span class="material-symbols-outlined text-sm"
+                        [class.text-amber-400]="s <= stars"
+                        [class.text-slate-200]="s > stars"
+                        style="font-variation-settings: 'FILL' 1">star</span>
+                    }
+                  </span>
+                  <span class="text-xs font-medium text-slate-500">{{ stars }}+ stars</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Amenities -->
+        <div class="mb-6">
+          <button (click)="showAmenityFilter = !showAmenityFilter" class="w-full flex justify-between items-center mb-3">
+            <label class="text-xs font-bold uppercase tracking-widest text-slate-500">Amenities</label>
+            <span class="material-symbols-outlined text-sm text-slate-400">{{ showAmenityFilter ? 'expand_less' : 'expand_more' }}</span>
+          </button>
+          @if (showAmenityFilter) {
+            @for (group of amenityGroups; track group.type) {
+              <div class="mb-3">
+                <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">{{ group.type }}</p>
+                <div class="flex flex-col gap-1.5">
+                  @for (amenity of group.items; track amenity.id) {
+                    <label class="flex items-center gap-2.5 cursor-pointer group">
+                      <input type="checkbox" [checked]="isAmenitySelected(amenity.id)" (change)="toggleAmenity(amenity.id)"
+                        class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300"/>
+                      <span class="text-sm text-slate-600 group-hover:text-indigo-700 transition-colors">{{ amenity.name }}</span>
+                    </label>
+                  }
+                </div>
+              </div>
+            }
+          }
+        </div>
+
+        <button (click)="applyFilters()"
+          class="w-full bg-indigo-700 text-white py-3 rounded-xl text-sm font-bold hover:bg-indigo-800 transition-all shadow-sm">
+          Apply Filters
+        </button>
+      </div>
+    </aside>
+
+    <!-- Results -->
+    <div class="lg:col-span-3 flex flex-col gap-6">
+
+      <!-- Results header -->
+      <div class="flex items-center justify-between">
+        @if (!isLoading) {
+          <p class="text-sm text-slate-500">
+            <span class="font-bold text-indigo-900">{{ hotels.length }}</span> {{ hotels.length === 1 ? 'property' : 'properties' }} found
+            @if (location) { <span>in <b>{{ location }}</b></span> }
+          </p>
+        }
+        <!-- Mobile Sort -->
+        <div class="flex gap-2 lg:hidden">
+          <select [(ngModel)]="sortBy" (ngModelChange)="loadHotels()"
+            class="bg-white border border-slate-200 rounded-xl py-2 px-3 text-sm text-indigo-950 focus:ring-1 focus:ring-indigo-400 shadow-sm">
+            <option value="rating_desc">Best Rated</option>
+            <option value="price_asc">Price ↑</option>
+            <option value="price_desc">Price ↓</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Loading skeletons -->
+      @if (isLoading) {
+        @for (i of [1,2,3]; track i) {
+          <div class="bg-white rounded-3xl p-4 flex flex-col md:flex-row gap-6 border border-slate-100 animate-pulse">
+            <div class="w-full md:w-64 h-56 bg-slate-200 rounded-2xl flex-shrink-0"></div>
+            <div class="flex-1 py-2 space-y-4">
+              <div class="h-3 bg-slate-200 rounded w-1/4"></div>
+              <div class="h-7 bg-slate-200 rounded w-3/4"></div>
+              <div class="flex gap-2">
+                <div class="h-5 bg-slate-100 rounded-full w-20"></div>
+                <div class="h-5 bg-slate-100 rounded-full w-16"></div>
+              </div>
+              <div class="h-10 bg-slate-200 rounded w-1/3 mt-8"></div>
+            </div>
+          </div>
+        }
+      }
+
+      <!-- Error state -->
+      @if (hasError) {
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-8 text-center">
+          <span class="material-symbols-outlined text-red-400 text-4xl mb-3 block">wifi_off</span>
+          <p class="text-red-700 font-medium">Could not connect to the server.</p>
+          <p class="text-red-500 text-sm mt-1">Please make sure the API is running at localhost:5261</p>
+          <button (click)="loadHotels()" class="mt-4 bg-red-600 text-white px-6 py-2 rounded-xl text-sm font-bold hover:bg-red-700 transition-colors">Retry</button>
+        </div>
+      }
+
+      <!-- Empty state -->
+      @if (!isLoading && !hasError && hotels.length === 0) {
+        <div class="bg-white border border-slate-200 rounded-2xl p-12 text-center">
+          <span class="material-symbols-outlined text-slate-300 text-6xl mb-4 block">hotel</span>
+          <h3 class="font-serif text-2xl text-indigo-950 italic mb-2">No properties found</h3>
+          <p class="text-slate-400 text-sm mb-6">Try adjusting your filters or searching a different destination.</p>
+          <button (click)="clearFilters()" class="bg-indigo-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold hover:bg-indigo-800 transition-colors">
+            Clear Filters
+          </button>
+        </div>
+      }
+
+      <!-- Hotel Cards -->
+      @if (!isLoading && !hasError) {
+        @for (hotel of hotels; track hotel.id; let i = $index) {
+          <div class="bg-white border border-slate-100 rounded-3xl p-4 flex flex-col md:flex-row gap-6 hover:shadow-xl hover:border-slate-200 transition-all duration-300 group">
+            
+            <!-- Image -->
+            <div class="w-full md:w-72 h-56 rounded-2xl overflow-hidden relative flex-shrink-0">
+              <img [src]="getHotelImage(i)" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" [alt]="hotel.name"/>
+              <button class="absolute top-3 right-3 bg-white/70 backdrop-blur-sm p-1.5 rounded-full text-slate-600 hover:text-red-500 hover:bg-white transition-all">
+                <span class="material-symbols-outlined text-lg">favorite_border</span>
+              </button>
+              @if (hotel.isFullyBooked) {
+                <div class="absolute bottom-3 left-3 bg-red-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-widest">
+                  Fully Booked
+                </div>
+              }
+            </div>
+
+            <!-- Details -->
+            <div class="flex-1 py-1 pr-2 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-start mb-2">
+                  <span class="text-[10px] uppercase tracking-widest font-bold text-slate-400">{{ hotel.city }}, {{ hotel.country }}</span>
+                  <div class="flex items-center gap-1 bg-amber-50 border border-amber-200 px-2 py-1 rounded-lg">
+                    <span class="material-symbols-outlined text-xs text-amber-500" style="font-variation-settings: 'FILL' 1">star</span>
+                    <span class="text-xs font-bold text-amber-700">{{ hotel.starRating?.toFixed(1) }}</span>
+                  </div>
+                </div>
+                <h2 class="font-serif text-2xl md:text-3xl text-indigo-950 italic mb-3">{{ hotel.name }}</h2>
+
+                <!-- Amenity Tags -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                  @for (amenity of hotel.amenities.slice(0, 5); track amenity.id) {
+                    <span class="text-[10px] font-medium text-slate-500 border border-slate-200 px-2.5 py-1 rounded-full bg-slate-50">
+                      {{ amenity.name }}
+                    </span>
+                  }
+                  @if (hotel.amenities.length > 5) {
+                    <span class="text-[10px] font-medium text-indigo-600 border border-indigo-200 px-2.5 py-1 rounded-full bg-indigo-50">
+                      +{{ hotel.amenities.length - 5 }} more
+                    </span>
+                  }
+                </div>
+              </div>
+
+              <div class="flex items-end justify-between border-t border-slate-100 pt-4 mt-2">
+                <div>
+                  <span class="block text-[10px] uppercase font-bold text-slate-400 tracking-wider">Per Night</span>
+                  @if (hotel.startingPrice) {
+                    <span class="text-3xl font-serif text-indigo-950">${{ hotel.startingPrice.toLocaleString() }}</span>
+                    <span class="text-sm text-slate-400 ml-1">/ night</span>
+                  } @else {
+                    <span class="text-lg text-slate-500 italic">Price on request</span>
+                  }
+                </div>
+                <a routerLink="/booking" [queryParams]="{hotelId: hotel.id}"
+                  class="bg-indigo-950 text-white px-6 py-3 rounded-xl font-bold text-sm hover:bg-indigo-800 transition-colors shadow-lg">
+                  {{ hotel.isFullyBooked ? 'View Hotel' : 'Check Availability' }}
+                </a>
+              </div>
+            </div>
+          </div>
+        }
+      }
+
+    </div>
+  </div>
+</div>

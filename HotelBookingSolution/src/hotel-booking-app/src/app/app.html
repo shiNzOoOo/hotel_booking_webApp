@@ -1,0 +1,81 @@
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-md shadow-[0px_12px_32px_-4px_rgba(36,56,156,0.08)] flex justify-between items-center px-8 py-4 max-w-full mx-auto">
+  <div class="flex items-center gap-12">
+    <a routerLink="/" class="font-serif text-2xl italic text-indigo-950 hover:text-indigo-800 transition-colors">The Editorial Concierge</a>
+
+    <div class="hidden md:flex items-center gap-8 font-serif newsreader-display text-lg tracking-tight">
+      <a routerLink="/search" class="text-slate-600 hover:text-indigo-500 transition-colors duration-300">Hotels</a>
+      <a class="text-slate-600 hover:text-indigo-500 transition-colors duration-300" href="#">Experiences</a>
+      <a class="text-slate-600 hover:text-indigo-500 transition-colors duration-300" href="#">Journals</a>
+    </div>
+  </div>
+
+  <div class="flex items-center gap-6">
+    <button class="hidden md:flex items-center gap-2 text-slate-600 hover:text-indigo-700 transition-colors duration-300">
+      <span class="material-symbols-outlined">search</span>
+    </button>
+
+    @if (authService.getToken()) {
+      @if (authService.isAdmin) {
+        <a routerLink="/admin" class="text-slate-600 hover:text-indigo-700 transition-colors duration-300 font-medium">Dashboard</a>
+      }
+      <button (click)="logout()" class="text-slate-600 hover:text-error transition-colors duration-300">Sign Out</button>
+    } @else {
+      <a routerLink="/login" class="text-slate-600 hover:text-indigo-700 transition-colors duration-300 font-medium">Sign In</a>
+    }
+
+    <a routerLink="/search" class="bg-indigo-700 text-white px-6 py-2 rounded-full font-medium hover:bg-indigo-800 transition-colors duration-300 shadow-md">
+      Book a Room
+    </a>
+  </div>
+</nav>
+
+<main class="pt-[80px]">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- Footer -->
+<footer class="bg-white py-16 border-t border-outline-variant/10">
+  <div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div>
+      <span class="font-serif text-2xl italic text-indigo-950 block mb-6">The Editorial Concierge</span>
+      <p class="text-slate-400 text-sm leading-relaxed">Redefining luxury travel through the lens of curation and editorial excellence.</p>
+    </div>
+
+    <div>
+      <h5 class="font-bold text-indigo-900 text-sm uppercase tracking-widest mb-6">Discover</h5>
+      <ul class="space-y-4 text-slate-500 text-sm">
+        <li><a routerLink="/search" class="hover:text-primary transition-colors">The Collection</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">Experiences</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">The Journal</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">Concierge Services</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-bold text-indigo-900 text-sm uppercase tracking-widest mb-6">Support</h5>
+      <ul class="space-y-4 text-slate-500 text-sm">
+        <li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">FAQs</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+        <li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h5 class="font-bold text-indigo-900 text-sm uppercase tracking-widest mb-6">Follow</h5>
+      <div class="flex gap-4">
+        <a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-xl">share</span>
+        </a>
+        <a class="w-10 h-10 rounded-full border border-outline-variant/30 flex items-center justify-center text-slate-400 hover:text-primary hover:border-primary transition-all" href="#">
+          <span class="material-symbols-outlined text-xl">public</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-8 mt-16 pt-8 border-t border-outline-variant/10 text-center">
+    <p class="text-[10px] text-slate-400 uppercase tracking-[0.2em]">© 2024 The Editorial Concierge. All Rights Reserved.</p>
+  </div>
+</footer>

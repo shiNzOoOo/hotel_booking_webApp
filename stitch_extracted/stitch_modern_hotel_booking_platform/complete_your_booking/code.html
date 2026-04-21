@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout | The Editorial Concierge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#93f2f2",
+                        "on-tertiary-fixed-variant": "#5727a6",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#006a6a",
+                        "on-surface-variant": "#454652",
+                        "secondary-container": "#90efef",
+                        "outline": "#757684",
+                        "outline-variant": "#c5c5d4",
+                        "on-tertiary-container": "#ddc9ff",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-high": "#e7e8e9",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00105c",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-container": "#cacfff",
+                        "primary-container": "#3f51b5",
+                        "tertiary-fixed-dim": "#d3bbff",
+                        "surface": "#f8f9fa",
+                        "surface-tint": "#4355b9",
+                        "tertiary-fixed": "#ebddff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-container": "#006e6e",
+                        "surface-container": "#edeeef",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#250059",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dee0ff",
+                        "secondary-fixed-dim": "#76d6d5",
+                        "inverse-primary": "#bac3ff",
+                        "primary": "#24389c",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-error": "#ffffff",
+                        "background": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#5322a2",
+                        "primary-fixed-dim": "#bac3ff",
+                        "surface-bright": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#6b3fbb",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed": "#002020"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .newsreader-display { font-family: 'Newsreader', serif; font-optical-sizing: auto; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; color: #191c1d; }
+    </style>
+</head>
+<body class="bg-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar Suppression Check: This is a task-focused screen, but maintaining a minimal brand presence is allowed per 'Success/Confirmation' splash rules vs 'Linear journey'. We use a simplified header. -->
+<header class="bg-surface/70 backdrop-blur-md fixed top-0 w-full z-50 shadow-[0px_12px_32px_-4px_rgba(36,56,156,0.08)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="font-serif text-2xl italic text-indigo-950">The Editorial Concierge</div>
+<div class="flex items-center gap-4">
+<a class="text-slate-600 hover:text-indigo-500 transition-colors duration-300 font-medium text-sm flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+                    Back to Details
+                </a>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto pt-28 pb-20 px-8">
+<div class="mb-12">
+<h1 class="font-headline text-5xl text-indigo-950 newsreader-display tracking-tight leading-tight mb-2">Finalize Your Journey</h1>
+<p class="text-on-surface-variant font-body text-lg">Secure your curated experience at The Plaza.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Left Column: Guest Details & Payment -->
+<div class="lg:col-span-7 space-y-12">
+<!-- Guest Information -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-sm">1</span>
+<h2 class="font-headline text-2xl text-indigo-950 font-semibold">Guest Details</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1.5">
+<label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant ml-1">First Name</label>
+<input class="bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-0 focus:bg-surface-container-lowest focus:border-b-2 focus:border-primary transition-all" placeholder="Julianne" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant ml-1">Last Name</label>
+<input class="bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-0 focus:bg-surface-container-lowest focus:border-b-2 focus:border-primary transition-all" placeholder="Moore" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant ml-1">Email Address</label>
+<input class="bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-0 focus:bg-surface-container-lowest focus:border-b-2 focus:border-primary transition-all" placeholder="julianne.moore@editorial.com" type="email"/>
+</div>
+</div>
+</section>
+<!-- Special Requests -->
+<section class="space-y-6">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-sm">2</span>
+<h2 class="font-headline text-2xl text-indigo-950 font-semibold">Special Requests</h2>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant ml-1">Additional Notes</label>
+<textarea class="bg-surface-container-highest border-none rounded-lg px-4 py-3 focus:ring-0 focus:bg-surface-container-lowest focus:border-b-2 focus:border-primary transition-all resize-none" placeholder="Mention any dietary requirements, early check-in requests, or special occasions..." rows="4"></textarea>
+</div>
+</section>
+<!-- Payment Details -->
+<section class="p-8 bg-surface-container-low rounded-2xl space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-sm">3</span>
+<h2 class="font-headline text-2xl text-indigo-950 font-semibold">Secure Payment</h2>
+</div>
+<div class="flex gap-2">
+<span class="material-symbols-outlined text-on-surface-variant" title="Visa">credit_card</span>
+<span class="material-symbols-outlined text-on-surface-variant" title="Apple Pay">account_balance_wallet</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant ml-1">Card Number</label>
+<div class="relative">
+<input class="w-full bg-surface-container-lowest border-none rounded-lg px-4 py-3 focus:ring-0 focus:border-b-2 focus:border-primary transition-all" placeholder="0000 0000 0000 0000" type="text"/>
+<span class="material-symbols-outlined absolute right-4 top-3 text-on-surface-variant">lock</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant ml-1">Expiry Date</label>
+<input class="bg-surface-container-lowest border-none rounded-lg px-4 py-3 focus:ring-0 focus:border-b-2 focus:border-primary transition-all" placeholder="MM / YY" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant ml-1">CVV</label>
+<input class="bg-surface-container-lowest border-none rounded-lg px-4 py-3 focus:ring-0 focus:border-b-2 focus:border-primary transition-all" placeholder="123" type="text"/>
+</div>
+</div>
+<div class="flex items-start gap-3 mt-4 pt-4 border-t border-outline-variant/20">
+<input class="mt-1 rounded text-primary focus:ring-primary" type="checkbox"/>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                            I agree to the <a class="text-primary underline" href="#">Terms of Service</a> and acknowledge the <a class="text-primary underline" href="#">Cancellation Policy</a>. My card will be charged the total amount listed in the summary.
+                        </p>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Summary Card -->
+<aside class="lg:col-span-5 lg:sticky lg:top-28">
+<div class="bg-surface-container-lowest rounded-2xl shadow-[0px_12px_32px_-4px_rgba(36,56,156,0.08)] overflow-hidden">
+<div class="h-48 w-full overflow-hidden">
+<img alt="Luxury Suite" class="w-full h-full object-cover" data-alt="ultra-luxury hotel suite with floor-to-ceiling windows overlooking a city park at dusk, warm interior lighting, plush velvet furniture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfHoW9R7spTI0Dt-My80VuGvKmRXm9XOoi-J2WH2oDuJ0WesyOQey457T_SNk_-f-yIsWxDGaoOQaUncXUI3C7s3zGxmaJUe3dRfkyt3lEILp2bxzN_GVgivMFc5ZCa71B7KJjha_cJXowlkrx3xodkl8Fw53ji-QhXpg-GNhQlapEMt-y0XRGmKklyHrK9aG4AwA_QzVBLU96uvXkOG2d_Ph5tSnCHiyFmj9k3d0oNBGmmtKKLNNUz1lSL-V6GFc3KHoV1e_J7VgF"/>
+</div>
+<div class="p-8 space-y-6">
+<div>
+<span class="text-[0.6875rem] font-bold uppercase tracking-widest text-primary mb-1 block">Your Reservation</span>
+<h3 class="font-headline text-3xl text-indigo-950 newsreader-display leading-tight">Grand Terrace Suite</h3>
+<p class="text-on-surface-variant font-medium text-sm flex items-center gap-1.5 mt-1">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                                Central Park South, New York
+                            </p>
+</div>
+<div class="grid grid-cols-2 gap-4 py-4 border-y border-outline-variant/20">
+<div>
+<span class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Check-In</span>
+<p class="font-semibold text-indigo-900">Oct 14, 2024</p>
+</div>
+<div>
+<span class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Check-Out</span>
+<p class="font-semibold text-indigo-900">Oct 19, 2024</p>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">5 nights × $850.00</span>
+<span class="font-medium text-indigo-950">$4,250.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Occupancy taxes &amp; fees</span>
+<span class="font-medium text-indigo-950">$340.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Editorial Concierge Fee</span>
+<span class="font-medium text-indigo-950">$150.00</span>
+</div>
+<div class="pt-4 flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<input class="flex-1 text-sm bg-surface-container-low border-none rounded-lg px-4 py-2 focus:ring-0" placeholder="Promo Code" type="text"/>
+<button class="bg-surface-container-high text-primary font-bold text-[0.6875rem] uppercase tracking-wider px-4 py-2 rounded-lg hover:bg-surface-dim transition-colors">Apply</button>
+</div>
+</div>
+<div class="pt-6 border-t border-indigo-900/10 flex justify-between items-end">
+<div>
+<span class="text-[0.6875rem] font-bold uppercase tracking-wider text-on-surface-variant">Total Amount</span>
+<p class="font-headline text-4xl text-indigo-950 newsreader-display tracking-tight">$4,740.00</p>
+</div>
+<span class="text-[10px] text-on-surface-variant mb-1 uppercase tracking-tighter">USD Inc. Taxes</span>
+</div>
+</div>
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-4 rounded-xl shadow-lg hover:shadow-indigo-900/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2 group">
+                            Confirm Booking
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<div class="flex items-center justify-center gap-2 text-[10px] text-on-surface-variant uppercase tracking-[0.1em]">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+                            SSL Encrypted &amp; Secure Payment
+                        </div>
+</div>
+</div>
+<!-- Assistance Card -->
+<div class="mt-6 p-6 bg-indigo-50/50 rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-indigo-100 flex-shrink-0">
+<img alt="Concierge Avatar" class="w-full h-full object-cover" data-alt="portrait of a professional female concierge with a warm smile, soft natural lighting, corporate editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9u-zSLxmPIsuz56_7L_VV1dNpd99vEy2XhjXXfPL7xr_Zse1RCboTAT2Dt_kmx-nwjcAGaeR1K5cn7d3hHzZmka1pP0HQURYgHCPxKwywrgeqNKM1lnpdDgq-tumUtUBvTUyhspQADX0PidNfLhzQFsjZsnkyaUFQjMB2lIxSJrXJlhTvWKoz4iSsk88KDU_sv1tcIWcU1jvNoz0n5RpHxW7xXeGvSUXYQuhk2hYYA3OxWTfRy2gRvsHw-9fcWG9RGp7VUm-gg6Lt"/>
+</div>
+<div>
+<p class="text-sm font-medium text-indigo-900">Need assistance?</p>
+<p class="text-xs text-indigo-700/70">Your personal concierge is available 24/7 to help with your reservation.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="max-w-7xl mx-auto px-8 pb-12">
+<div class="pt-8 border-t border-outline-variant/20 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex gap-8">
+<a class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary" href="#">Terms of Use</a>
+<a class="text-[0.6875rem] font-bold uppercase tracking-widest text-on-surface-variant hover:text-primary" href="#">Help Center</a>
+</div>
+<p class="text-[0.6875rem] font-medium text-on-surface-variant/60">
+                © 2024 The Editorial Concierge. All Rights Reserved.
+            </p>
+</div>
+</footer>
+</body></html>

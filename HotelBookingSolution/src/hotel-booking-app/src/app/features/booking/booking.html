@@ -1,0 +1,323 @@
+<div class="bg-surface min-h-screen pb-24">
+
+  <!-- Page Hero -->
+  <div class="bg-indigo-950 pt-20 pb-36 text-center relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+      <div class="absolute top-0 left-1/4 w-96 h-96 bg-indigo-400 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 right-1/4 w-64 h-64 bg-purple-400 rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative z-10">
+      <span class="text-[10px] text-indigo-300 uppercase tracking-[0.25em] font-bold block mb-4">Secure Reservation</span>
+      <h1 class="newsreader-display text-5xl md:text-6xl text-white italic">Confirm Your Journey</h1>
+      <p class="text-indigo-300 mt-4 font-light max-w-lg mx-auto text-lg">Review your selection and complete your reservation securely.</p>
+    </div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="max-w-5xl mx-auto px-6 -mt-24 relative z-10">
+
+    @if (!isConfirmed) {
+
+      <!-- Error Banner -->
+      @if (formError) {
+        <div class="bg-red-50 border border-red-200 text-red-800 rounded-2xl px-6 py-4 mb-6 flex items-center gap-3 shadow-sm">
+          <span class="material-symbols-outlined text-red-500 flex-shrink-0">error</span>
+          <span class="text-sm font-medium">{{ formError }}</span>
+        </div>
+      }
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Left: Forms -->
+        <div class="lg:col-span-2 flex flex-col gap-6">
+
+          <!-- Hotel Summary Card -->
+          <div class="bg-white rounded-3xl p-6 shadow-[0px_16px_48px_-8px_rgba(36,56,156,0.10)] border border-outline-variant/20">
+            <div class="flex flex-col sm:flex-row gap-6">
+              <div class="w-full sm:w-40 h-36 rounded-2xl overflow-hidden flex-shrink-0 shadow-md">
+                <img
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuARXtseMJw4_TNhT__J4bUMr9fylaugFC836cNGMRR-1n550YN8lUh1IArKiomsNU5fKxW-EkE9lJUbg4miU6Ds6PcMfLx7LIIV-92hSp7T84w3-QLCbZeQVyg2bmuZVA8G8CNoiQDMV-dgYrm0Op04A3lKq35Tr59htxIFP16SK7otOekUMsbs6U0wwStEQBhjTGtZ3MHtKRa1KSyjhYnDpJfZQJqiwIF66F5bWPXkTNTDO5XluJ8P3Ga4_jOzDWBg-hp2jlTBkeHh"
+                  class="w-full h-full object-cover"
+                  alt="Hotel" />
+              </div>
+              <div class="flex-1">
+                <span class="text-[10px] uppercase tracking-widest font-bold text-slate-400 block mb-1">{{ reservation.location }}</span>
+                <h2 class="newsreader-display text-2xl text-indigo-950 italic mb-1">{{ reservation.hotel }}</h2>
+                <div class="flex items-center text-sm text-slate-500 mb-4 font-medium">
+                  <span class="material-symbols-outlined text-sm mr-1">meeting_room</span>
+                  {{ reservation.roomType }}
+                </div>
+                <div class="grid grid-cols-2 gap-3 bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/30 text-sm">
+                  <div>
+                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Check In</span>
+                    <p class="font-bold text-indigo-950 mt-0.5">{{ reservation.checkIn }}</p>
+                  </div>
+                  <div>
+                    <span class="text-[10px] uppercase font-bold text-slate-400 block">Check Out</span>
+                    <p class="font-bold text-indigo-950 mt-0.5">{{ reservation.checkOut }}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guest Details -->
+          <div class="bg-white rounded-3xl p-6 shadow-[0px_16px_48px_-8px_rgba(36,56,156,0.10)] border border-outline-variant/20">
+            <h3 class="newsreader-display text-2xl text-indigo-950 italic mb-6 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-2xl">person</span>
+              Guest Details
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">
+                  First Name <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="guest-first-name"
+                  type="text"
+                  [(ngModel)]="guest.firstName"
+                  placeholder="Jane"
+                  class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 outline-none transition-all" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">
+                  Last Name <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="guest-last-name"
+                  type="text"
+                  [(ngModel)]="guest.lastName"
+                  placeholder="Doe"
+                  class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 outline-none transition-all" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">
+                  Email Address <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="guest-email"
+                  type="email"
+                  [(ngModel)]="guest.email"
+                  placeholder="jane.doe@example.com"
+                  class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 outline-none transition-all" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">Phone Number</label>
+                <input
+                  id="guest-phone"
+                  type="tel"
+                  [(ngModel)]="guest.phone"
+                  placeholder="+1 (555) 000-0000"
+                  class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 outline-none transition-all" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">Special Requests</label>
+                <textarea
+                  id="guest-requests"
+                  [(ngModel)]="guest.specialRequests"
+                  placeholder="Any special needs or preferences? (e.g. high floor, late check-in, dietary requirements)"
+                  class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 h-24 resize-none outline-none transition-all"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Details -->
+          <div class="bg-white rounded-3xl p-6 shadow-[0px_16px_48px_-8px_rgba(36,56,156,0.10)] border border-outline-variant/20">
+            <h3 class="newsreader-display text-2xl text-indigo-950 italic mb-2 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-2xl">credit_card</span>
+              Payment
+            </h3>
+            <p class="text-sm text-slate-400 mb-6">Your card details are encrypted and secure.</p>
+
+            <!-- Card Preview -->
+            <div class="bg-gradient-to-br from-indigo-900 to-indigo-700 rounded-2xl p-6 mb-6 text-white shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/4"></div>
+              <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/4"></div>
+              <div class="flex justify-between items-start mb-8 relative z-10">
+                <div>
+                  <span class="text-indigo-300 text-[10px] uppercase tracking-widest font-bold block">Card Number</span>
+                  <span class="font-mono text-lg tracking-widest mt-1 block">{{ maskedCard }}</span>
+                </div>
+                <span class="material-symbols-outlined text-2xl text-indigo-300">contactless</span>
+              </div>
+              <div class="flex justify-between items-end relative z-10">
+                <div>
+                  <span class="text-indigo-300 text-[10px] uppercase tracking-widest font-bold block">Card Holder</span>
+                  <span class="font-medium mt-1 block">{{ payment.cardHolder || 'YOUR NAME' }}</span>
+                </div>
+                <div>
+                  <span class="text-indigo-300 text-[10px] uppercase tracking-widest font-bold block">Expires</span>
+                  <span class="font-medium mt-1 block">{{ payment.expiry || 'MM/YY' }}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Fields -->
+            <div class="flex flex-col gap-4">
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">
+                  Card Number <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="card-number"
+                  type="text"
+                  [value]="payment.cardNumber"
+                  (input)="formatCardNumber($event)"
+                  placeholder="1234 5678 9012 3456"
+                  maxlength="19"
+                  class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 font-mono outline-none transition-all" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">
+                  Name on Card <span class="text-red-500">*</span>
+                </label>
+                <input
+                  id="card-holder"
+                  type="text"
+                  [(ngModel)]="payment.cardHolder"
+                  placeholder="Jane Doe"
+                  class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 outline-none transition-all" />
+              </div>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">
+                    Expiry Date <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="card-expiry"
+                    type="text"
+                    [value]="payment.expiry"
+                    (input)="formatExpiry($event)"
+                    placeholder="MM/YY"
+                    maxlength="5"
+                    class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 font-mono outline-none transition-all" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold uppercase tracking-widest text-slate-500 ml-1 block mb-1">
+                    CVV <span class="text-red-500">*</span>
+                  </label>
+                  <input
+                    id="card-cvv"
+                    type="password"
+                    [(ngModel)]="payment.cvv"
+                    placeholder="•••"
+                    maxlength="4"
+                    class="w-full bg-surface-container-lowest border border-outline-variant/40 focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-xl px-4 py-3 text-indigo-900 font-mono outline-none transition-all" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Accepted Cards -->
+            <div class="flex items-center gap-3 mt-6 pt-6 border-t border-outline-variant/20">
+              <span class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">Accepted:</span>
+              <div class="flex gap-2">
+                <span class="bg-surface-container-low text-slate-500 text-xs font-bold px-3 py-1 rounded-md border border-outline-variant/20">VISA</span>
+                <span class="bg-surface-container-low text-slate-500 text-xs font-bold px-3 py-1 rounded-md border border-outline-variant/20">MC</span>
+                <span class="bg-surface-container-low text-slate-500 text-xs font-bold px-3 py-1 rounded-md border border-outline-variant/20">AMEX</span>
+              </div>
+              <div class="ml-auto flex items-center gap-1 text-green-600">
+                <span class="material-symbols-outlined text-sm">lock</span>
+                <span class="text-xs font-medium">SSL Encrypted</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Price Summary & CTA -->
+        <div class="lg:col-span-1">
+          <div class="bg-white rounded-3xl p-6 shadow-[0px_16px_48px_-8px_rgba(36,56,156,0.10)] border border-outline-variant/20 sticky top-24">
+            <h3 class="text-sm font-bold uppercase tracking-widest text-indigo-900 mb-6 border-b border-outline-variant/30 pb-4">Price Summary</h3>
+
+            <div class="flex justify-between items-center mb-3 text-sm">
+              <span class="text-slate-600">${{ reservation.pricePerNight }} × {{ reservation.nights }} nights</span>
+              <span class="font-bold text-indigo-950">${{ reservation.pricePerNight * reservation.nights }}</span>
+            </div>
+            <div class="flex justify-between items-center mb-3 text-sm">
+              <span class="text-slate-600">{{ reservation.guests }} {{ reservation.guests === 1 ? 'Guest' : 'Guests' }}</span>
+              <span class="text-slate-500">Included</span>
+            </div>
+            <div class="flex justify-between items-center mb-6 text-sm border-b border-outline-variant/30 pb-4">
+              <span class="text-slate-600">Taxes &amp; Fees</span>
+              <span class="font-bold text-indigo-950">${{ reservation.taxes }}</span>
+            </div>
+            <div class="flex justify-between items-end mb-8">
+              <span class="font-bold uppercase tracking-widest text-indigo-900 text-sm">Total Due</span>
+              <span class="text-3xl font-serif font-bold text-indigo-950">${{ reservation.total }}</span>
+            </div>
+
+            <!-- Confirm Button -->
+            <button
+              id="confirm-booking-btn"
+              (click)="confirmBooking()"
+              [disabled]="isProcessing"
+              class="w-full bg-indigo-950 text-white py-4 rounded-xl font-bold flex justify-center items-center gap-2 hover:bg-indigo-800 transition-all shadow-lg hover:shadow-indigo-900/25 disabled:opacity-70 disabled:cursor-not-allowed">
+              @if (isProcessing) {
+                <span class="material-symbols-outlined animate-spin">progress_activity</span>
+                <span>Processing...</span>
+              } @else {
+                <span class="material-symbols-outlined">lock</span>
+                <span>Confirm &amp; Pay ${{ reservation.total }}</span>
+              }
+            </button>
+
+            <p class="text-[10px] text-center text-slate-400 uppercase tracking-widest mt-4">
+              🔒 Safe &amp; Secure Payment
+            </p>
+
+            <!-- Policy Note -->
+            <div class="mt-6 pt-6 border-t border-outline-variant/20">
+              <div class="flex items-start gap-2 text-slate-500 text-xs mb-3">
+                <span class="material-symbols-outlined text-green-500 text-sm flex-shrink-0 mt-0.5">check_circle</span>
+                Free cancellation up to 48 hours before check-in
+              </div>
+              <div class="flex items-start gap-2 text-slate-500 text-xs">
+                <span class="material-symbols-outlined text-green-500 text-sm flex-shrink-0 mt-0.5">check_circle</span>
+                Price guaranteed — no hidden fees
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    }
+
+    <!-- Success State -->
+    @if (isConfirmed) {
+      <div class="max-w-xl mx-auto">
+        <div class="bg-white rounded-3xl p-12 text-center shadow-[0px_24px_64px_-8px_rgba(36,56,156,0.12)] border border-outline-variant/20">
+          <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-8 animate-pulse">
+            <span class="material-symbols-outlined text-green-600 text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+          </div>
+          <h2 class="newsreader-display text-4xl text-indigo-950 italic mb-4">Reservation Confirmed!</h2>
+          <p class="text-slate-500 mb-2 leading-relaxed">
+            Thank you, <strong class="text-indigo-900">{{ guest.firstName }}</strong>! Your journey to <strong class="text-indigo-900">{{ reservation.location }}</strong> is confirmed.
+          </p>
+          <p class="text-sm text-slate-400 mb-8">A confirmation email has been sent to <strong>{{ guest.email }}</strong>.</p>
+
+          <div class="bg-surface-container-lowest p-6 rounded-2xl border border-outline-variant/30 mb-8 text-left">
+            <span class="text-[10px] uppercase tracking-widest font-bold text-slate-400 block mb-1">Confirmation Number</span>
+            <p class="font-mono text-xl font-bold text-indigo-900 tracking-wider">AZR-{{ reservation.total }}-X</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-8 text-left bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/20">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-slate-400 block">Check In</span>
+              <p class="font-bold text-indigo-900 mt-0.5">{{ reservation.checkIn }}</p>
+            </div>
+            <div>
+              <span class="text-[10px] uppercase font-bold text-slate-400 block">Check Out</span>
+              <p class="font-bold text-indigo-900 mt-0.5">{{ reservation.checkOut }}</p>
+            </div>
+          </div>
+
+          <a id="return-home-link" routerLink="/" class="inline-flex items-center gap-2 text-indigo-700 font-bold hover:text-indigo-900 transition-colors">
+            <span class="material-symbols-outlined text-lg">arrow_back</span>
+            Return to Collections
+          </a>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

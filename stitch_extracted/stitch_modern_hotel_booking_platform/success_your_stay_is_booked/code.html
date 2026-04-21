@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Booking Confirmed | The Editorial Concierge</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400;1,6..72,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed": "#93f2f2",
+                        "on-tertiary-fixed-variant": "#5727a6",
+                        "on-secondary-fixed-variant": "#004f4f",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary": "#006a6a",
+                        "on-surface-variant": "#454652",
+                        "secondary-container": "#90efef",
+                        "outline": "#757684",
+                        "outline-variant": "#c5c5d4",
+                        "on-tertiary-container": "#ddc9ff",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-high": "#e7e8e9",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00105c",
+                        "surface-container-low": "#f3f4f5",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-primary-container": "#cacfff",
+                        "primary-container": "#3f51b5",
+                        "tertiary-fixed-dim": "#d3bbff",
+                        "surface": "#f8f9fa",
+                        "surface-tint": "#4355b9",
+                        "tertiary-fixed": "#ebddff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-secondary-container": "#006e6e",
+                        "surface-container": "#edeeef",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#250059",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "primary-fixed": "#dee0ff",
+                        "secondary-fixed-dim": "#76d6d5",
+                        "inverse-primary": "#bac3ff",
+                        "primary": "#24389c",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed-variant": "#293ca0",
+                        "on-error": "#ffffff",
+                        "background": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#5322a2",
+                        "primary-fixed-dim": "#bac3ff",
+                        "surface-bright": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#6b3fbb",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed": "#002020"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader", "serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Newsreader', serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar - Rendered as a focused shell for the confirmation page (Links suppressed as per shell visibility mandate) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-md shadow-[0px_12px_32px_-4px_rgba(36,56,156,0.08)]">
+<div class="flex justify-between items-center px-8 py-4 max-w-full mx-auto">
+<div class="font-serif text-2xl italic text-indigo-950">The Editorial Concierge</div>
+<div class="flex items-center gap-6">
+<button class="text-indigo-900 font-serif newsreader-display text-lg tracking-tight hover:text-indigo-500 transition-colors duration-300 scale-95 active:scale-90">
+                    Sign In
+                </button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-32 pb-20 px-6 max-w-5xl mx-auto">
+<!-- Success Header Section -->
+<div class="text-center mb-16">
+<div class="inline-flex items-center justify-center w-24 h-24 mb-8 rounded-full bg-secondary-container text-on-secondary-container">
+<span class="material-symbols-outlined !text-5xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h1 class="font-serif text-6xl md:text-7xl text-primary font-bold tracking-tight mb-4">Booking Confirmed!</h1>
+<p class="text-on-surface-variant font-body text-xl max-w-2xl mx-auto">
+                Your reservation at The Plaza is secured. We've sent a detailed itinerary and confirmation to your registered email.
+            </p>
+</div>
+<!-- Asymmetric Bento Grid for Confirmation Details -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+<!-- Reservation Key Details Card -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 shadow-[0px_12px_32px_-4px_rgba(36,56,156,0.04)] flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-10">
+<div>
+<span class="text-[0.6875rem] font-bold tracking-[0.05em] uppercase text-outline mb-1 block">Reservation ID</span>
+<span class="text-2xl font-serif font-bold text-primary">#TEC-882941-PLZ</span>
+</div>
+<div class="text-right">
+<span class="text-[0.6875rem] font-bold tracking-[0.05em] uppercase text-outline mb-1 block">Total Paid</span>
+<span class="text-2xl font-serif font-bold text-secondary">$2,450.00</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-12 mb-12">
+<div class="p-6 bg-surface-container-low rounded-lg">
+<span class="text-[0.6875rem] font-bold tracking-[0.05em] uppercase text-outline mb-2 block">Check-in</span>
+<span class="text-xl font-bold text-on-surface block mb-1">Oct 14, 2024</span>
+<span class="text-sm text-on-surface-variant">From 3:00 PM</span>
+</div>
+<div class="p-6 bg-surface-container-low rounded-lg">
+<span class="text-[0.6875rem] font-bold tracking-[0.05em] uppercase text-outline mb-2 block">Check-out</span>
+<span class="text-xl font-bold text-on-surface block mb-1">Oct 19, 2024</span>
+<span class="text-sm text-on-surface-variant">Until 11:00 AM</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-4">
+<button class="flex-1 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold py-4 px-6 rounded-lg text-center shadow-lg hover:shadow-xl transition-all scale-100 active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">receipt_long</span>
+                        Download Receipt
+                    </button>
+<button class="flex-1 bg-surface-container-high text-primary font-bold py-4 px-6 rounded-lg text-center hover:bg-surface-container-highest transition-all scale-100 active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+                        View in Dashboard
+                    </button>
+</div>
+</div>
+<!-- Property & Location Card -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_12px_32px_-4px_rgba(36,56,156,0.04)] flex-1">
+<div class="h-48 w-full relative">
+<img class="w-full h-full object-cover" data-alt="luxury historic hotel facade with grand entrance and lush greenery in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCN6boyvqp6ide-aAiPAlZxEJhcN4VsM4trSJhAcE33fEWDr152e6UmDsnFbIieQHB7sVRbtnwUIpWF_dY5QwtmS1iDeBHaSRoAFxLhXm1kd-Njr8OcWx3iKZFP3NjWyNPgsXQMRVk_ztCB1Jk8vDOd50rm_Y8xI-O2wFWoCdMsvaX5QSWwAIGj_r1-DVClAButlnPsZB_QIo7zjF9p0vlqFw5v-Dq3PbYMY8e0ypAk9MGqQUie2YVxEPcZiPaPKFWmZgOadmp8nHi2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="font-serif text-xl font-bold">The Plaza</h3>
+<p class="text-xs opacity-90 uppercase tracking-widest">Master Suite</p>
+</div>
+</div>
+<div class="p-6">
+<span class="text-[0.6875rem] font-bold tracking-[0.05em] uppercase text-outline mb-2 block">Address</span>
+<p class="text-on-surface font-medium leading-relaxed">
+                            764 5th Avenue<br/>
+                            New York, NY 10019<br/>
+                            United States
+                        </p>
+<div class="mt-6 pt-6 border-t border-outline-variant/20 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">phone</span>
+</div>
+<div>
+<span class="text-[0.6875rem] font-bold tracking-[0.05em] uppercase text-outline block">Concierge Desk</span>
+<span class="text-sm font-bold text-on-surface">+1 (212) 759-3000</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Integration Visual -->
+<div class="bg-surface-container-high rounded-xl overflow-hidden relative min-h-[160px] flex-shrink-0">
+<div class="absolute inset-0 grayscale opacity-40 mix-blend-multiply">
+<img class="w-full h-full object-cover" data-alt="stylized map texture of Manhattan grid with indigo and slate tones" data-location="New York City" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC76guExWvNzV5ItSBp7XsRGSYOX93xYd6TkCejwK0q2n_hUptz1jO9zZhfkoW6EKqlXkPN6G_cnZ2I6ntZzh86xsRFw6CmGeDid_Xryx9IxrwtsbJyuI0OnUAvTQFfC-ml2vq7uEpF_mXuW1qQRXnZAMWFb8FYU6DB3D826fESlrbz7GejG8NJ7zcP7ISdj1oIt4au9az8WbXXcyDYBk1EvZNsoIvBRAh_DIqt1ZFNkXSjopkzjkrGHK6fMwJzaJtYCtN1qFLToBN3"/>
+</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-primary text-on-primary p-3 rounded-full shadow-2xl scale-110">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+</div>
+<div class="absolute bottom-3 left-3 right-3 bg-surface/90 backdrop-blur-sm p-2 rounded-lg text-center text-[10px] font-bold uppercase tracking-wider text-primary">
+                        Open in Navigation
+                    </div>
+</div>
+</div>
+</div>
+<!-- Editorial Journal Teaser Section (The Digital Curator Feel) -->
+<div class="mt-20 pt-20 border-t border-outline-variant/20">
+<div class="flex justify-between items-end mb-10">
+<div class="max-w-md">
+<h2 class="font-serif text-3xl text-indigo-950 mb-3">While you prepare for your stay</h2>
+<p class="text-on-surface-variant font-body">Our editors have curated a selection of journals to make your arrival at The Plaza effortless.</p>
+</div>
+<button class="text-primary font-bold text-sm tracking-widest uppercase border-b-2 border-primary pb-1">View All Journals</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<article class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="elegant afternoon tea set on a marble table with floral arrangements and crystal glassware" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAiRQ9kv4pMG67RP9HDq09pz5uOfolqw_1HjNM1hAwL5eDBSN5Lf0b_VQOMnyNquLYi7AyeP4l0IsKV9dUYqqL4pqi-4dtU3mQhxIxRR1Zwe1jiM0M6VAdKqa3awo8t1F-8C2-ewoo72YzvlXe3aWMGDGo1a3ArB8NvwGPazWxUlmzkvdNkeg_tRgoK_RJnYW8bK8iVSn7-lnyrDhI_NzjcrmWdl6wXe5vLqB7rN2UIgkF6doUrGlY1wIzb3m2MX3ueIbkBK8wTTCur"/>
+</div>
+<h4 class="font-serif text-xl mb-2 group-hover:text-primary transition-colors">The Art of the New York Afternoon Tea</h4>
+<p class="text-sm text-outline uppercase tracking-wider">6 min read • Concierge Pick</p>
+</article>
+<article class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="view of Central Park from a high window during autumn with vibrant orange and red leaves" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATdvQvNmYhkObEkAp4tfP_y-1gEc4jnXtwX-oUxzQW24UoIeh8H_jehPwtXQQPq7OxbuDQmo9VXNvNQgi-TaqnJLAR9-q207aJZFWZWH4vCed7hdGXiGabmH9jYP4RGXqAhsryv6xfTwONAFzFMT_8h9g--Y6J4-4RRAVTH2bnomtoNemrlr8ATqHOtG9ezgkBHPH6Ve6RxnVLkZEuoSunPUEh5dhn3k_SiocbNAUQTqW1XycFU60delXm_ZqcfanR8XpDkP6ahoqY"/>
+</div>
+<h4 class="font-serif text-xl mb-2 group-hover:text-primary transition-colors">Hidden Corridors of Central Park</h4>
+<p class="text-sm text-outline uppercase tracking-wider">4 min read • Travelogue</p>
+</article>
+<article class="group cursor-pointer">
+<div class="aspect-[3/4] rounded-xl overflow-hidden mb-4 relative">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="a dark moody cocktail bar with glowing amber liquid in a crystal glass and soft candlelight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9bZTmt9MPjWVHu-JulVNbd4z9QtavAG61kIZIKxsVxEY7Y-fNok3OnyQWu-Vot3P41V0AuuxVs7C_cdIhOulcxj7t56bzBc7d5fJdi0x7ikNohCAP_D1zukOH4hUVBuOL736XbOibpliuv4nG9DX7O_5O5W0Rmm9bMXl-Hg9EqNU51phDC4qSByIlQBLKjYe6tPomxsnPl9uERomutk8wWmmBuy6Xd9Q3b4RMIHrhUP1adnd0j2-faUocJHpMZDDwnQ7S_Elfq5yM"/>
+</div>
+<h4 class="font-serif text-xl mb-2 group-hover:text-primary transition-colors">Speakeasies: A Midnight Guide</h4>
+<p class="text-sm text-outline uppercase tracking-wider">8 min read • Curated List</p>
+</article>
+</div>
+</div>
+</main>
+<!-- Footer Space for transactional pages -->
+<footer class="bg-surface-container-low py-12 px-8 border-t border-outline-variant/10">
+<div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+<div class="text-center md:text-left">
+<div class="font-serif text-xl italic text-indigo-950 mb-2">The Editorial Concierge</div>
+<p class="text-xs text-outline tracking-wider">© 2024 LUXURY CURATORIAL GROUP. ALL RIGHTS RESERVED.</p>
+</div>
+<div class="flex gap-8 text-[0.6875rem] font-bold tracking-[0.1em] uppercase text-on-surface-variant">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Contact Support</a>
+</div>
+</div>
+</footer>
+</body></html>
